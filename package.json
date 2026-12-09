@@ -1,0 +1,17 @@
+{
+  "name": "atomic-rtl",
+  "version": "1.0.0",
+  "description": "Smart Persian/Arabic RTL, Vazirmatn typography, native Atomic Chat extension with live config sync, Update Auto-Guard, CLI, and GUI Manager for Windows.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build-payload.js",
+    "gui": "node tools/gui-installer.js",
+    "test": "node --test test/*.test.js",
+    "status": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Patch-AtomicRTL.ps1 -Status",
+    "install-rtl": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Patch-AtomicRTL.ps1",
+    "uninstall-rtl": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Patch-AtomicRTL.ps1 -Restore"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

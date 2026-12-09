@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <!--ARTL_TOKEN_META-->
+  <title>مدیریت فارسی‌ساز Atomic Chat</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <style id="preview-font-face"></style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h11M4 12h7M4 17h10M20 6l-3 3 3 3M20 18v-9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>مدیریت فارسی‌ساز Atomic Chat</h1>
+          <p class="brand-sub">اکستنشن بومی RTL، تایپوگرافی استاندارد فارسی و همگام‌سازی زنده</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pills" aria-live="polite">
+          <span class="pill" id="pill-atomic">
+            <span class="dot" id="dot-atomic" aria-hidden="true"></span>
+            <span id="txt-atomic">در حال بررسی Atomic Chat</span>
+          </span>
+          <span class="pill" id="pill-ext">
+            <span class="dot" id="dot-ext" aria-hidden="true"></span>
+            <span id="txt-ext">وضعیت اکستنشن</span>
+          </span>
+          <span class="pill" id="pill-guard">
+            <span class="dot" id="dot-guard" aria-hidden="true"></span>
+            <span id="txt-guard">نگهبان آپدیت</span>
+          </span>
+        </div>
+
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="تغییر پوسته روشن یا تاریک" title="تغییر پوسته">
+          <svg id="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <section class="pane controls-pane" aria-labelledby="heading-controls">
+        <div class="pane-head">
+          <h2 id="heading-controls">پیکربندی فارسی‌ساز</h2>
+          <span class="mono-meta" id="app-version">v1.0.0</span>
+        </div>
+
+        <div class="controls-scroll">
+        <div class="control-group">
+          <div class="group-title">پروفایل آماده</div>
+          <div class="preset-grid" role="group" aria-label="پروفایل‌های آماده">
+            <button type="button" class="preset-btn" data-preset="standard" aria-pressed="true">
+              <span class="preset-name">استاندارد</span>
+              <span class="preset-desc">RTL هوشمند + وزیرمتن متعادل</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="full-fa" aria-pressed="false">
+              <span class="preset-name">فارسی کامل</span>
+              <span class="preset-desc">اعداد فارسی + ترجمه رابط کاربری</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="reading" aria-pressed="false">
+              <span class="preset-name">مطالعه</span>
+              <span class="preset-desc">فاصله خط بازتر و متن خواناتر</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="dev" aria-pressed="false">
+              <span class="preset-name">توسعه‌دهنده</span>
+              <span class="preset-desc">کدها و استدلال با ساختار فنی</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="field-head">
+            <label for="sel-font">فونت فارسی</label>
+            <span class="font-badge" id="font-status-badge">بررسی فونت</span>
+          </div>
+          <div class="font-row">
+            <select id="sel-font" name="fontName"></select>
+            <button type="button" class="btn-secondary btn-compact" id="btn-install-font" hidden>
+              نصب فونت برای ویندوز
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group two-col-controls">
+          <div>
+            <div class="group-title" id="lbl-mode">تشخیص جهت متن</div>
+            <div class="seg-control" role="group" aria-labelledby="lbl-mode">
+              <button type="button" class="seg-btn" data-field="mode" data-val="smart" aria-pressed="true">هوشمند</button>
+              <button type="button" class="seg-btn" data-field="mode" data-val="auto" aria-pressed="false">خودکار</button>
+              <button type="button" class="seg-btn" data-field="mode" data-val="force" aria-pressed="false">اجباری</button>
+            </div>
+          </div>
+          <div>
+            <div class="group-title" id="lbl-input-dir">جهت کادر تایپ</div>
+            <div class="seg-control" role="group" aria-labelledby="lbl-input-dir">
+              <button type="button" class="seg-btn" data-field="inputDir" data-val="auto" aria-pressed="true">خودکار</button>
+              <button type="button" class="seg-btn" data-field="inputDir" data-val="rtl" aria-pressed="false">راست</button>
+              <button type="button" class="seg-btn" data-field="inputDir" data-val="ltr" aria-pressed="false">چپ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group two-col-controls">
+          <div class="range-field">
+            <div class="field-head">
+              <label for="rng-scale">اندازه متن فارسی</label>
+              <output class="mono-val" id="val-scale" for="rng-scale">100%</output>
+            </div>
+            <input type="range" id="rng-scale" min="85" max="130" step="1" value="100">
+          </div>
+          <div class="range-field">
+            <div class="field-head">
+              <label for="rng-lh">فاصله خطوط</label>
+              <output class="mono-val" id="val-lh" for="rng-lh">1.75</output>
+            </div>
+            <input type="range" id="rng-lh" min="1.35" max="2.40" step="0.05" value="1.75">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">قابلیت‌های هوشمند و بومی</div>
+          <div class="switches-grid">
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-lists">راست‌چین لیست‌ها</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-lists" class="switch-btn" data-bool="lists"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-tables">راست‌چین جدول‌ها</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-tables" class="switch-btn" data-bool="tables"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-reasoning">راست‌چین بخش تفکر</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-reasoning" class="switch-btn" data-bool="reasoningRtl"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-digits">اعداد فارسی (ss01)</span>
+              <button type="button" role="switch" aria-checked="false" aria-labelledby="lbl-sw-digits" class="switch-btn" data-bool="persianDigits"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-ls">صفر کردن letter-spacing</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-ls" class="switch-btn" data-bool="fixLetterSpacing"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-loc">ترجمه منوهای برنامه</span>
+              <button type="button" role="switch" aria-checked="false" aria-labelledby="lbl-sw-loc" class="switch-btn" data-bool="localizeUi"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-fab">دکمه سریع در نوار برنامه</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-fab" class="switch-btn" data-bool="showFab"></button>
+            </div>
+            <div class="switch-row">
+              <span class="switch-label" id="lbl-sw-guard">نگهبان خودکار آپدیت</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sw-guard" class="switch-btn" id="sw-guard"></button>
+            </div>
+          </div>
+        </div>
+
+        <details class="advanced-box">
+          <summary>مسیرهای پیشرفته و تشخیص دستی</summary>
+          <div class="advanced-body">
+            <div class="path-field">
+              <label for="inp-data-dir">مسیر پوشه داده Atomic Chat (اختیاری)</label>
+              <input type="text" id="inp-data-dir" dir="ltr" placeholder="C:\Users\...\AppData\Roaming\Atomic Chat\data">
+            </div>
+            <div class="path-meta" id="detected-paths"></div>
+          </div>
+        </details>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-primary" id="btn-install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5L20 7"/>
+            </svg>
+            <span id="txt-install-cta">نصب و فعال‌سازی فارسی‌ساز</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-launch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 3l14 9-14 9V3z"/>
+            </svg>
+            <span id="txt-launch-cta">اجرای Atomic Chat</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-dryrun">شبیه‌سازی تغییر</button>
+          <button type="button" class="btn-danger" id="btn-uninstall">حذف و بازگردانی</button>
+        </div>
+      </section>
+
+      <section class="pane preview-pane" aria-label="پیش‌نمایش زنده و گزارش اجرا">
+        <div class="tabs-bar" role="tablist" aria-label="بخش‌های نمایش">
+          <button type="button" role="tab" id="tab-preview" aria-selected="true" aria-controls="panel-preview" class="tab-btn">
+            پیش‌نمایش زنده Atomic Chat
+          </button>
+          <button type="button" role="tab" id="tab-logs" aria-selected="false" aria-controls="panel-logs" class="tab-btn">
+            گزارش اجرا و تشخیص
+          </button>
+        </div>
+
+        <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" class="tab-panel">
+          <div class="atomic-mockup" id="atomic-preview-root">
+            <aside class="mock-rail" aria-label="نوار ابزار شبیه‌سازی‌شده">
+              <div class="mock-rail-top">
+                <span class="mock-rail-item active" title="گفتگو">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <span class="mock-rail-item" title="مدل‌ها">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </span>
+              </div>
+              <div class="mock-rail-bottom">
+                <span class="mock-rtl-trigger" id="preview-rail-badge" title="دکمه داخلی فارسی‌ساز">RTL</span>
+                <span class="mock-rail-item" title="تنظیمات">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </span>
+              </div>
+            </aside>
+
+            <div class="mock-chat-area">
+              <div class="mock-topbar">
+                <span class="mock-model-name">Qwen3-14B-Instruct (Local)</span>
+                <span class="mock-ui-tag" id="preview-ui-label">New Chat</span>
+              </div>
+
+              <div class="mock-thread" id="preview-thread">
+                <div class="mock-user-row">
+                  <div class="mock-user-bubble" id="preview-user-msg">
+                    React چطور state رو در کامپوننت‌های هم‌زمان مدیریت می‌کنه و فرقش با Zustand چیه؟
+                  </div>
+                </div>
+
+                <div class="mock-reasoning" id="preview-reasoning">
+                  <div class="mock-reasoning-hd" id="preview-reasoning-title">Thought for 3s</div>
+                  <div class="mock-reasoning-body" id="preview-reasoning-body">
+                    باید مقایسه بین <code dir="ltr">useState</code> محلی و store متمرکز در Atomic Chat رو با مثال کد و جدول خلاصه توضیح بدم.
+                  </div>
+                </div>
+
+                <div class="mock-assistant-msg" id="preview-assistant-msg">
+                  <h3 id="preview-h3">مدیریت وضعیت در رابط کاربری</h3>
+                  <p id="preview-p">
+                    در برنامه‌های دسکتاپ مثل <span dir="ltr">Atomic Chat</span>، داده‌های محلی با هوک <code dir="ltr">useState</code> نگه داشته می‌شوند و وضعیت سراسری مثل فهرست گفتگوها از طریق <span dir="ltr">Zustand</span> همگام‌سازی می‌شود.
+                  </p>
+                  <ul id="preview-ul">
+                    <li>به‌روزرسانی اتمیک بدون رندر اضافی درخت کامپوننت</li>
+                    <li>جداسازی کامل کدهای <code dir="ltr">TypeScript</code> در بلوک چپ‌به‌راست</li>
+                  </ul>
+                  <table id="preview-table">
+                    <thead>
+                      <tr>
+                        <th>معیار</th>
+                        <th>ابزار</th>
+                        <th>تأخیر</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>حافظه کل</td>
+                        <td><span dir="ltr">Zustand</span></td>
+                        <td class="num-cell">0.4ms</td>
+                      </tr>
+                      <tr>
+                        <td>وضعیت محلی</td>
+                        <td><span dir="ltr">useState</span></td>
+                        <td class="num-cell">0.1ms</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <pre dir="ltr"><code>const store = create((set) =&gt; ({
+  rtl: true,
+  toggle: () =&gt; set((s) =&gt; ({ rtl: !s.rtl }))
+}));</code></pre>
+                </div>
+              </div>
+
+              <div class="mock-composer">
+                <label class="sr-only" for="preview-composer-input">تست زنده تایپ در کادر چت</label>
+                <textarea id="preview-composer-input" rows="1" placeholder="اینجا فارسی یا English بنویسید تا جهت کادر تایپ را زنده ببینید..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" class="tab-panel" hidden>
+          <div class="logs-toolbar">
+            <div class="shortcuts-list">
+              <span class="sc-item"><span class="sc-keys" dir="ltr"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span> پنل داخلی</span>
+              <span class="sc-item"><span class="sc-keys" dir="ltr"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span> روشن/خاموش</span>
+              <span class="sc-item"><span class="sc-keys" dir="ltr"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> عیب‌یابی</span>
+            </div>
+            <button type="button" class="btn-secondary btn-compact" id="btn-copy-logs">کپی گزارش</button>
+          </div>
+          <div class="log-box" id="log-box" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
